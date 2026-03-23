@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wish IELTS by Jarin — Unlock Your Potential</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon:   #6b1a1a;
+    --maroon-d: #4a1010;
+    --maroon-l: #8b2a2a;
+    --beige:    #f0e6d0;
+    --beige-d:  #e0d0b0;
+    --orange:   #d4813a;
+    --orange-l: #f0a84a;
+    --white:    #fefaf4;
+    --ink:      #1a0a0a;
+    --gold:     #c8a45a;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Nunito',sans-serif; background:var(--beige); color:var(--ink); overflow-x:hidden; }
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:1rem 5%; background:rgba(74,16,16,0.97); backdrop-filter:blur(10px); border-bottom:1px solid rgba(200,164,90,0.3); }
+  .nav-logo { text-decoration:none; }
+  .nav-logo .brand { font-family:'Playfair Display',serif; font-size:1.45rem; font-weight:900; color:#fff; letter-spacing:0.06em; display:block; }
+  .nav-logo .sub { font-size:0.6rem; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); display:block; margin-top:-2px; }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.78); text-decoration:none; font-size:0.88rem; font-weight:600; letter-spacing:0.04em; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-cta { background:var(--orange) !important; color:#fff !important; padding:0.5rem 1.2rem; border-radius:4px; }
+  .hero { min-height:100vh; background:linear-gradient(155deg,var(--maroon-d) 0%,var(--maroon) 55%,#7a2525 100%); display:flex; align-items:center; justify-content:center; text-align:center; padding:8rem 5% 5rem; position:relative; overflow:hidden; }
+  .hero-circle1 { position:absolute; top:-100px; right:-100px; width:500px; height:500px; border-radius:50%; border:80px solid rgba(200,164,90,0.06); }
+  .hero-circle2 { position:absolute; bottom:-120px; left:-80px; width:400px; height:400px; border-radius:50%; border:60px solid rgba(200,164,90,0.05); }
+  .stamp { width:120px; height:120px; background:var(--maroon-d); border:3px solid var(--gold); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; margin:0 auto 2rem; box-shadow:0 0 0 8px rgba(200,164,90,0.12),0 10px 40px rgba(0,0,0,0.45); animation:fadeDown 0.8s ease both; }
+  .stamp-emoji { font-size:2.2rem; line-height:1; }
+  .stamp .s1 { font-family:'Playfair Display',serif; font-size:0.62rem; font-weight:900; color:#fff; letter-spacing:0.14em; margin-top:2px; }
+  .stamp .s2 { font-size:0.52rem; color:var(--gold); letter-spacing:0.18em; font-weight:600; }
+  .hero-content { position:relative; z-index:2; max-width:740px; }
+  .hero-badge { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(200,164,90,0.13); border:1px solid rgba(200,164,90,0.38); padding:0.38rem 1.1rem; border-radius:100px; font-size:0.76rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem; animation:fadeDown 0.8s 0.1s ease both; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.8rem,6vw,5rem); font-weight:900; color:#fff; line-height:1.05; letter-spacing:-0.02em; margin-bottom:1.2rem; animation:fadeDown 0.8s 0.2s ease both; }
+  .hero h1 em { font-style:italic; color:var(--orange-l); }
+  .hero p { font-size:1.05rem; color:rgba(255,255,255,0.72); line-height:1.82; max-width:530px; margin:0 auto 2.5rem; animation:fadeDown 0.8s 0.35s ease both; }
+  .hero-actions { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; animation:fadeDown 0.8s 0.5s ease both; }
+  .btn-main { background:var(--orange); color:#fff; padding:0.95rem 2.2rem; border-radius:5px; font-family:'Nunito',sans-serif; font-size:0.95rem; font-weight:700; text-decoration:none; border:none; cursor:pointer; letter-spacing:0.04em; transition:transform 0.2s,box-shadow 0.2s; display:inline-flex; align-items:center; gap:0.5rem; }
+  .btn-main:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(212,129,58,0.4); }
+  .btn-ghost { background:transparent; color:#fff; padding:0.95rem 2.2rem; border-radius:5px; font-family:'Nunito',sans-serif; font-size:0.95rem; font-weight:700; text-decoration:none; border:1.5px solid rgba(255,255,255,0.28); transition:all 0.2s; display:inline-flex; align-items:center; gap:0.5rem; }
+  .btn-ghost:hover { border-color:#fff; background:rgba(255,255,255,0.08); }
+  .hero-stats { display:flex; gap:3rem; justify-content:center; margin-top:4rem; padding-top:2.5rem; border-top:1px solid rgba(255,255,255,0.1); animation:fadeDown 0.8s 0.65s ease both; }
+  .stat h3 { font-family:'Playfair Display',serif; font-size:2.4rem; font-weight:900; color:var(--gold); }
+  .stat p { font-size:0.8rem; color:rgba(255,255,255,0.5); font-weight:500; }
+  .marquee-wrap { overflow:hidden; background:var(--maroon-d); padding:0.85rem 0; border-top:1px solid rgba(200,164,90,0.18); border-bottom:1px solid rgba(200,164,90,0.18); }
+  .marquee-track { display:inline-flex; animation:marquee 32s linear infinite; white-space:nowrap; }
+  .marquee-track span { font-family:'Playfair Display',serif; font-style:italic; font-size:0.92rem; color:var(--beige-d); padding:0 2rem; opacity:0.8; }
+  .marquee-track .dot { color:var(--gold); font-style:normal; opacity:1; font-size:0.65rem; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  section { padding:5.5rem 5%; }
+  .section-tag { display:block; font-size:0.73rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); margin-bottom:0.75rem; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.9rem,3.5vw,2.85rem); font-weight:700; line-height:1.14; letter-spacing:-0.02em; margin-bottom:1rem; }
+  .section-sub { font-size:1rem; color:#555; line-height:1.78; }
+  .philosophy { background:var(--white); }
+  .phil-inner { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+  .phil-text p { font-size:1rem; line-height:1.88; color:#444; margin-bottom:0.9rem; }
+  .phil-text p strong { color:var(--maroon); }
+  .phil-cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .phil-card { background:var(--beige); border:1px solid var(--beige-d); border-radius:10px; padding:1.4rem; transition:transform 0.2s,box-shadow 0.2s; }
+  .phil-card:hover { transform:translateY(-4px); box-shadow:0 12px 35px rgba(107,26,26,0.1); }
+  .phil-card:nth-child(2) { margin-top:1.2rem; }
+  .phil-card:nth-child(4) { margin-top:1.2rem; }
+  .phil-icon { font-size:1.5rem; margin-bottom:0.7rem; }
+  .phil-card h4 { font-family:'Playfair Display',serif; font-size:0.98rem; font-weight:700; color:var(--maroon); margin-bottom:0.35rem; }
+  .phil-card p { font-size:0.82rem; color:#666; line-height:1.6; }
+  .courses { background:var(--maroon); }
+  .courses .section-tag { color:var(--gold); }
+  .courses .section-title { color:#fff; }
+  .courses .section-sub { color:rgba(255,255,255,0.6); }
+  .module-note { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(200,164,90,0.13); border:1px solid rgba(200,164,90,0.32); padding:0.55rem 1.3rem; border-radius:100px; font-size:0.8rem; font-weight:700; color:var(--gold); letter-spacing:0.07em; text-transform:uppercase; margin:1.8rem 0 3rem; }
+  .plans-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .plan-card { background:var(--beige); border-radius:12px; overflow:hidden; border:2px solid transparent; transition:transform 0.25s,box-shadow 0.25s; }
+  .plan-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,0.3); }
+  .plan-card.featured { border-color:var(--orange); transform:scale(1.03); }
+  .plan-card.featured:hover { transform:scale(1.03) translateY(-6px); }
+  .plan-header { background:var(--beige-d); padding:1.8rem; text-align:center; position:relative; }
+  .plan-card.featured .plan-header { background:var(--orange); }
+  .plan-badge { position:absolute; top:0.75rem; right:0.75rem; background:var(--maroon); color:#fff; font-size:0.62rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.2rem 0.6rem; border-radius:100px; }
+  .plan-card.featured .plan-badge { background:#fff; color:var(--orange); }
+  .plan-icon { font-size:2rem; margin-bottom:0.4rem; }
+  .plan-header h3 { font-family:'Playfair Display',serif; font-size:1.55rem; font-weight:900; color:var(--maroon-d); margin-bottom:0.25rem; }
+  .plan-card.featured .plan-header h3 { color:#fff; }
+  .plan-header .batch { font-size:0.83rem; font-weight:600; color:#666; }
+  .plan-card.featured .plan-header .batch { color:rgba(255,255,255,0.85); }
+  .plan-body { padding:1.7rem; }
+  .plan-price { text-align:center; margin-bottom:1.4rem; padding-bottom:1.1rem; border-bottom:1px solid var(--beige-d); }
+  .plan-price .amount { font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:900; color:var(--maroon); }
+  .plan-price .currency { font-size:1rem; color:#888; font-weight:600; }
+  .plan-price .note { display:block; font-size:0.73rem; color:var(--orange); font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-top:0.2rem; }
+  .plan-features { list-style:none; margin-bottom:1.4rem; }
+  .plan-features li { font-size:0.86rem; color:#444; padding:0.42rem 0; display:flex; align-items:flex-start; gap:0.55rem; border-bottom:1px solid rgba(0,0,0,0.05); }
+  .plan-features li:last-child { border-bottom:none; }
+  .plan-features li::before { content:'✓'; color:var(--maroon); font-weight:800; font-size:0.78rem; margin-top:0.1rem; flex-shrink:0; }
+  .plan-cta { display:block; text-align:center; background:var(--maroon); color:#fff; padding:0.88rem; border-radius:6px; font-weight:700; font-size:0.88rem; text-decoration:none; letter-spacing:0.04em; transition:background 0.2s; }
+  .plan-cta:hover { background:var(--maroon-l); }
+  .plan-card.featured .plan-cta { background:var(--orange); }
+  .plan-card.featured .plan-cta:hover { background:#c07030; }
+  .curriculum { background:var(--beige); }
+  .curr-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; margin-top:3rem; }
+  .curr-intro p { font-size:1rem; line-height:1.88; color:#444; margin-bottom:0.9rem; }
+  .curr-intro p strong { color:var(--maroon); }
+  .schedule-box { background:var(--maroon); border-radius:10px; padding:1.4rem; margin-top:1.3rem; }
+  .schedule-box h4 { font-family:'Playfair Display',serif; color:#fff; font-size:0.98rem; font-weight:700; margin-bottom:0.9rem; padding-bottom:0.6rem; border-bottom:1px solid rgba(255,255,255,0.14); }
+  .schedule-row { display:flex; justify-content:space-between; font-size:0.84rem; color:rgba(255,255,255,0.7); padding:0.38rem 0; border-bottom:1px solid rgba(255,255,255,0.06); }
+  .schedule-row:last-child { border-bottom:none; }
+  .schedule-row span:last-child { color:var(--gold); font-weight:700; }
+  .classes-list { display:flex; flex-direction:column; gap:0.8rem; }
+  .class-item { display:flex; align-items:center; gap:1rem; background:var(--white); border-radius:8px; padding:1rem 1.2rem; border-left:4px solid var(--maroon); transition:transform 0.2s; }
+  .class-item:hover { transform:translateX(4px); }
+  .class-emoji { font-size:1.4rem; flex-shrink:0; }
+  .class-info h5 { font-size:0.9rem; font-weight:700; color:var(--maroon); margin-bottom:0.1rem; }
+  .class-info p { font-size:0.8rem; color:#666; }
+  .commitment { background:var(--maroon-d); }
+  .commitment .section-tag { color:var(--gold); }
+  .commitment .section-title { color:#fff; }
+  .commit-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin-top:3rem; }
+  .commit-card { background:rgba(255,255,255,0.055); border:1px solid rgba(200,164,90,0.18); border-radius:10px; padding:1.8rem; transition:background 0.2s; }
+  .commit-card:hover { background:rgba(255,255,255,0.1); }
+  .commit-card .num { font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; color:rgba(200,164,90,0.18); line-height:1; margin-bottom:0.7rem; }
+  .commit-card h4 { font-family:'Playfair Display',serif; font-size:1.02rem; font-weight:700; color:#fff; margin-bottom:0.55rem; }
+  .commit-card p { font-size:0.84rem; color:rgba(255,255,255,0.52); line-height:1.7; }
+  .instructor { background:var(--white); }
+  .inst-inner { display:grid; grid-template-columns:340px 1fr; gap:5rem; align-items:center; }
+  .inst-visual { position:relative; }
+  .inst-stamp { width:280px; height:280px; background:linear-gradient(135deg,var(--maroon-d),var(--maroon)); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; border:4px solid var(--gold); box-shadow:0 20px 60px rgba(107,26,26,0.32); text-align:center; padding:2rem; }
+  .inst-stamp .emoji { font-size:3.5rem; margin-bottom:0.4rem; }
+  .inst-stamp h3 { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:900; color:#fff; letter-spacing:0.06em; }
+  .inst-stamp p { font-size:0.72rem; color:var(--gold); letter-spacing:0.18em; text-transform:uppercase; font-weight:700; }
+  .inst-badge { position:absolute; bottom:0; right:0; background:var(--orange); color:#fff; padding:0.9rem 1.1rem; border-radius:10px; text-align:center; box-shadow:0 8px 25px rgba(212,129,58,0.4); }
+  .inst-badge .b-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; display:block; }
+  .inst-badge .b-label { font-size:0.68rem; font-weight:700; letter-spacing:0.05em; opacity:0.9; }
+  .inst-name { font-family:'Playfair Display',serif; font-size:1.75rem; font-weight:700; color:var(--maroon); font-style:italic; margin-bottom:1.2rem; }
+  .inst-info p { font-size:0.97rem; color:#555; line-height:1.88; margin-bottom:0.85rem; }
+  .inst-points { list-style:none; margin-top:1.2rem; display:flex; flex-direction:column; gap:0.55rem; }
+  .inst-points li { display:flex; align-items:center; gap:0.8rem; font-size:0.9rem; color:#333; font-weight:600; }
+  .inst-points li::before { content:'✓'; width:22px; height:22px; background:var(--maroon); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:900; flex-shrink:0; }
+  .cta-section { background:linear-gradient(135deg,var(--maroon) 0%,var(--maroon-d) 100%); text-align:center; padding:6rem 5%; position:relative; overflow:hidden; }
+  .cta-section::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(200,164,90,0.1) 0%,transparent 60%); }
+  .cta-section .section-tag { color:var(--gold); }
+  .cta-section h2 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3.2rem); font-weight:900; color:#fff; margin-bottom:1rem; position:relative; }
+  .cta-section > p { font-size:1rem; color:rgba(255,255,255,0.68); margin-bottom:2.5rem; position:relative; max-width:500px; margin-left:auto; margin-right:auto; }
+  .cta-note { font-size:0.8rem; color:rgba(255,255,255,0.4); margin-top:1.4rem; position:relative; }
+  footer { background:var(--ink); color:rgba(255,255,255,0.5); padding:3.5rem 5% 1.5rem; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; margin-bottom:2.5rem; }
+  .footer-brand .logo { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:900; color:#fff; }
+  .footer-brand .logo-sub { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:700; display:block; margin-bottom:1rem; }
+  .footer-brand p { font-size:0.85rem; line-height:1.72; }
+  .footer-col h5 { color:#fff; font-size:0.8rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1rem; }
+  .footer-col ul { list-style:none; }
+  .footer-col li { margin-bottom:0.52rem; }
+  .footer-col a { color:rgba(255,255,255,0.48); text-decoration:none; font-size:0.85rem; transition:color 0.2s; }
+  .footer-col a:hover { color:var(--gold); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.07); padding-top:1.3rem; display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; }
+  .socials { display:flex; gap:0.7rem; }
+  .socials a { width:33px; height:33px; border:1px solid rgba(255,255,255,0.14); border-radius:50%; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.48); text-decoration:none; font-size:0.78rem; font-weight:700; transition:all 0.2s; }
+  .socials a:hover { border-color:var(--gold); color:var(--gold); }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
+  .reveal { opacity:0; transform:translateY(26px); transition:opacity 0.65s ease,transform 0.65s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  @media(max-width:900px) {
+    .nav-links { display:none; }
+    .phil-inner,.curr-grid { grid-template-columns:1fr; gap:2.5rem; }
+    .plans-grid,.commit-grid { grid-template-columns:1fr; }
+    .plan-card.featured { transform:none; }
+    .inst-inner { grid-template-columns:1fr; gap:2.5rem; }
+    .inst-visual { display:flex; justify-content:center; }
+    .inst-stamp { width:220px; height:220px; }
+    .hero-stats { gap:1.5rem; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    .phil-cards { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="brand">WISH IELTS</span>
+    <span class="sub">by Jarin</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#courses">Plans</a></li>
+    <li><a href="#curriculum">Curriculum</a></li>
+    <li><a href="#commitment">Commitment</a></li>
+    <li><a href="#instructor">About</a></li>
+    <li><a href="#contact" class="nav-cta">Enroll Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-circle1"></div>
+  <div class="hero-circle2"></div>
+  <div class="hero-content">
+    <div class="stamp">
+      <span class="stamp-emoji">📚</span>
+      <span class="s1">WISH IELTS</span>
+      <span class="s2">by Jarin</span>
+    </div>
+    <div class="hero-badge">✦ Only Online Course — Bangladesh</div>
+    <h1>Unlock Your<br><em>Potential.</em></h1>
+    <p>Full IELTS coaching designed around daily practice, strict discipline, and real results. Built to get you minimum 6.5 — with the structure that actually makes it happen.</p>
+    <div class="hero-actions">
+      <a href="#courses" class="btn-main">See Course Plans →</a>
+      <a href="#curriculum" class="btn-ghost">View Curriculum</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><h3>500+</h3><p>Students Taught</p></div>
+      <div class="stat"><h3>6.5+</h3><p>Minimum Target</p></div>
+      <div class="stat"><h3>36+</h3><p>Total Classes</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Reading — 8 Classes</span><span class="dot">✦</span>
+    <span>Listening — 3 Classes</span><span class="dot">✦</span>
+    <span>Writing — 8 Classes</span><span class="dot">✦</span>
+    <span>Speaking — 4 Classes</span><span class="dot">✦</span>
+    <span>Grammar — 4 Classes</span><span class="dot">✦</span>
+    <span>Daily Homework</span><span class="dot">✦</span>
+    <span>Telegram Classes</span><span class="dot">✦</span>
+    <span>Recorded Lectures</span><span class="dot">✦</span>
+    <span>Reading — 8 Classes</span><span class="dot">✦</span>
+    <span>Listening — 3 Classes</span><span class="dot">✦</span>
+    <span>Writing — 8 Classes</span><span class="dot">✦</span>
+    <span>Speaking — 4 Classes</span><span class="dot">✦</span>
+    <span>Grammar — 4 Classes</span><span class="dot">✦</span>
+    <span>Daily Homework</span><span class="dot">✦</span>
+    <span>Telegram Classes</span><span class="dot">✦</span>
+    <span>Recorded Lectures</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<section class="philosophy" id="about">
+  <div class="phil-inner">
+    <div class="phil-text">
+      <span class="section-tag reveal">Our Philosophy</span>
+      <h2 class="section-title reveal">সময় বাড়িয়ে মাসের পর মাস কোচিং — কোনো লাভ নেই।</h2>
+      <p class="reveal">Extending coaching for months without real output is pointless. That's why Wish IELTS runs a <strong>tight, demanding schedule</strong> where every session counts and every day builds on the last.</p>
+      <p class="reveal"><strong>Daily speaking and writing practice</strong> from day one — not after weeks of theory. Minimum 5 hours of total study per day: 2 hours live class + 3 hours self-study at home.</p>
+      <p class="reveal">The course is structured like <strong>army training</strong> — disciplined and uncompromising. If you're not ready to commit daily, this course is not for you. And that's okay.</p>
+    </div>
+    <div class="phil-cards">
+      <div class="phil-card reveal"><div class="phil-icon">🎯</div><h4>Output-Focused</h4><p>Every class ends with homework. Problem-solving and review built into every session.</p></div>
+      <div class="phil-card reveal"><div class="phil-icon">🗣️</div><h4>Daily Practice</h4><p>Speaking and writing practice every single day from the very first class.</p></div>
+      <div class="phil-card reveal"><div class="phil-icon">📹</div><h4>Recorded Classes</h4><p>All previous classes recorded and accessible. Never fall behind on a missed session.</p></div>
+      <div class="phil-card reveal"><div class="phil-icon">📲</div><h4>Telegram Based</h4><p>Classes on Telegram. Easy access, homework submission, and direct support.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="courses" id="courses">
+  <div style="text-align:center">
+    <span class="section-tag reveal">Course Details — Two Months</span>
+    <h2 class="section-title reveal">Only Online Course</h2>
+    <p class="section-sub reveal" style="max-width:520px;margin:0 auto">Three plans. Same full course module for all. Choose the batch size that fits your learning style and budget.</p>
+    <div class="module-note reveal">✦ Same Course Module For All Plans ✦</div>
+  </div>
+  <div class="plans-grid">
+
+    <div class="plan-card reveal">
+      <div class="plan-header">
+        <span class="plan-badge">Most Popular</span>
+        <div class="plan-icon">👥</div>
+        <h3>Plan 1</h3>
+        <p class="batch">15–20 People Per Batch</p>
+      </div>
+      <div class="plan-body">
+        <div class="plan-price">
+          <span class="amount">4,000</span><span class="currency"> TAKA</span>
+          <span class="note">Per Person</span>
+        </div>
+        <ul class="plan-features">
+          <li>Group batch of 15–20 students</li>
+          <li>Full IELTS course module included</li>
+          <li>Daily homework & class review</li>
+          <li>Telegram class access</li>
+          <li>All recorded classes available</li>
+          <li>4 Days/week · 1.5–2 hrs per class</li>
+          <li>Saturday, Monday, Wednesday, Thursday</li>
+        </ul>
+        <a href="#contact" class="plan-cta">Enroll in Plan 1 →</a>
+      </div>
+    </div>
+
+    <div class="plan-card featured reveal">
+      <div class="plan-header">
+        <div class="plan-icon">👫</div>
+        <h3>Plan 2</h3>
+        <p class="batch">2 People Per Batch</p>
+      </div>
+      <div class="plan-body">
+        <div class="plan-price">
+          <span class="amount">8,000</span><span class="currency"> TAKA</span>
+          <span class="note">Per Person · Limited Slots</span>
+        </div>
+        <ul class="plan-features">
+          <li>Semi-private — only 2 students</li>
+          <li>Full IELTS course module included</li>
+          <li>More personal attention & feedback</li>
+          <li>Daily homework & class review</li>
+          <li>Telegram class access</li>
+          <li>3 Days/week · 1–1.5 hrs per class</li>
+        </ul>
+        <a href="#contact" class="plan-cta">Enroll in Plan 2 →</a>
+      </div>
+    </div>
+
+    <div class="plan-card reveal">
+      <div class="plan-header">
+        <span class="plan-badge">Premium</span>
+        <div class="plan-icon">👤</div>
+        <h3>Plan 3</h3>
+        <p class="batch">1-on-1 Private Coaching</p>
+      </div>
+      <div class="plan-body">
+        <div class="plan-price">
+          <span class="amount">15,000</span><span class="currency"> TAKA</span>
+          <span class="note">Limited Slots</span>
+        </div>
+        <ul class="plan-features">
+          <li>Fully private — only you</li>
+          <li>Full IELTS course module included</li>
+          <li>Maximum personal attention</li>
+          <li>Customised to your weaknesses</li>
+          <li>Daily homework & class review</li>
+          <li>3 Days/week · 1–1.5 hrs per class</li>
+        </ul>
+        <a href="#contact" class="plan-cta">Enroll in Plan 3 →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="curriculum" id="curriculum">
+  <div style="text-align:center;margin-bottom:0">
+    <span class="section-tag reveal">Full Curriculum</span>
+    <h2 class="section-title reveal">What You'll Cover</h2>
+    <p class="section-sub reveal" style="max-width:520px;margin:0 auto">A complete IELTS system designed for minimum 6.5. Every skill. Every week. No shortcuts.</p>
+  </div>
+  <div class="curr-grid">
+    <div class="curr-intro">
+      <p class="reveal">Writing and speaking practice begins <strong>from day one</strong> — not after finishing theory. Every skill module is followed immediately by daily homework. If you miss a submission on class day, you can submit it on off-days. But you cannot skip it entirely.</p>
+      <p class="reveal">The full course is built like a system — each component feeds the next. Homework is not optional. If your dedication isn't there, our course isn't right for you — and we respect that upfront.</p>
+      <p class="reveal"><strong>Demo classes are available free on YouTube.</strong> Watch before you register. Make an informed decision.</p>
+      <div class="schedule-box reveal">
+        <h4>📅 Class Schedule by Plan</h4>
+        <div class="schedule-row"><span>Plan 1 — Group (15–20)</span><span>4 Days/week · 1.5–2 hrs</span></div>
+        <div class="schedule-row"><span>Plan 2 — Pair (2 people)</span><span>3 Days/week · 1–1.5 hrs</span></div>
+        <div class="schedule-row"><span>Plan 3 — Private (1-on-1)</span><span>3 Days/week · 1–1.5 hrs</span></div>
+      </div>
+    </div>
+    <div class="classes-list">
+      <div class="class-item reveal"><span class="class-emoji">📖</span><div class="class-info"><h5>Reading — 8 Classes</h5><p>Daily homework starts from the day it finishes. All question types covered.</p></div></div>
+      <div class="class-item reveal"><span class="class-emoji">🎧</span><div class="class-info"><h5>Listening — 3 Classes</h5><p>Daily homework from completion day. All 4 section types covered in depth.</p></div></div>
+      <div class="class-item reveal"><span class="class-emoji">✍️</span><div class="class-info"><h5>Writing — 8 Classes</h5><p>Task 1 & Task 2. Writing practice begins from the very first class day.</p></div></div>
+      <div class="class-item reveal"><span class="class-emoji">🗣️</span><div class="class-info"><h5>Speaking — 4 Classes</h5><p>All 3 parts. Speaking practice begins from day one of the course.</p></div></div>
+      <div class="class-item reveal"><span class="class-emoji">📝</span><div class="class-info"><h5>Grammar — 4 Classes</h5><p>Targeted grammar for writing accuracy and speaking fluency.</p></div></div>
+      <div class="class-item reveal"><span class="class-emoji">🔁</span><div class="class-info"><h5>Revision + Exam Classes</h5><p>Problem-solving sessions, full mock practice, and final exam strategy.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="commitment" id="commitment">
+  <div style="text-align:center">
+    <span class="section-tag reveal">Before You Enroll</span>
+    <h2 class="section-title reveal">This Course Is Not For Everyone.</h2>
+    <p class="section-sub reveal" style="color:rgba(255,255,255,0.52);max-width:540px;margin:0 auto">আমরা প্রতিটা স্টুডেন্টকে শিখিয়েই ছাড়ার প্রতিজ্ঞা করি — যদি আসলেই তারা শিখতে চায়।</p>
+  </div>
+  <div class="commit-grid">
+    <div class="commit-card reveal"><div class="num">01</div><h4>5 Hours Daily — Minimum</h4><p>2 hours in live class + 3 hours home study. Every day. This is the baseline — not the goal.</p></div>
+    <div class="commit-card reveal"><div class="num">02</div><h4>No Homework = No Excuses</h4><p>Homework every day. If you miss class-day submission, submit on off-days. But it cannot be skipped.</p></div>
+    <div class="commit-card reveal"><div class="num">03</div><h4>Registration Fee is Not Refundable</h4><p>After registration, if you decide not to continue, the fee will not be returned — but you can switch to the immediate next batch.</p></div>
+    <div class="commit-card reveal"><div class="num">04</div><h4>Fixed Schedule</h4><p>The timetable is shared after enrollment. It is fixed — you plan around it, not the other way.</p></div>
+    <div class="commit-card reveal"><div class="num">05</div><h4>Recorded Classes Always Available</h4><p>Missed a live session? All classes are recorded and accessible. You will never fall behind permanently.</p></div>
+    <div class="commit-card reveal"><div class="num">06</div><h4>Demo Classes Free on YouTube</h4><p>Watch the demo classes first. Understand the teaching style. Then decide. No surprises after registration.</p></div>
+  </div>
+</section>
+
+<section class="instructor" id="instructor">
+  <div class="inst-inner">
+    <div class="inst-visual">
+      <div class="inst-stamp reveal">
+        <span class="emoji">🎓</span>
+        <h3>JARIN</h3>
+        <p>IELTS Instructor</p>
+      </div>
+      <div class="inst-badge reveal">
+        <span class="b-num">500+</span>
+        <span class="b-label">Students Taught</span>
+      </div>
+    </div>
+    <div class="inst-info">
+      <span class="section-tag reveal">Your Instructor</span>
+      <div class="inst-name reveal">by Jarin</div>
+      <h2 class="section-title reveal">Teaching Is a Commitment,<br>Not Just a <em style="font-style:italic;color:var(--maroon)">Class.</em></h2>
+      <p class="reveal">I built Wish IELTS because I saw how months of generic coaching leaves students exactly where they started. This course is built differently — tight structure, daily accountability, and teaching in the way Bangladeshi students actually understand.</p>
+      <p class="reveal">My teaching blends Bangla and English naturally, so the instruction itself never becomes a barrier. You focus on learning — I focus on making sure you do.</p>
+      <ul class="inst-points reveal">
+        <li>Experienced IELTS trainer — 500+ students taught</li>
+        <li>Bilingual teaching — Bangla + English naturally mixed</li>
+        <li>Expert in Reading, Writing Task 2 — the most impactful skill</li>
+        <li>Committed to every student succeeding, not just enrolling</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <span class="section-tag reveal">Enroll Now</span>
+  <h2 class="reveal">Ready to Unlock<br>Your Potential?</h2>
+  <p class="reveal">Limited slots across all three plans. Get in touch now to check availability and secure your spot before registration closes.</p>
+  <a href="https://wa.me/+8801856407711" class="btn-main reveal" style="display:inline-flex;font-size:1rem;padding:1.1rem 2.4rem;position:relative;">
+    📲 Message on WhatsApp →
+  </a>
+  <p class="cta-note reveal">Demo classes available free on YouTube — watch before you decide.</p>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">WISH IELTS</div>
+      <span class="logo-sub">by Jarin</span>
+      <p>Bangladesh's results-driven online IELTS coaching. For students who are serious about their band score and willing to commit to the work.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#courses">Course Plans</a></li>
+        <li><a href="#curriculum">Curriculum</a></li>
+        <li><a href="#commitment">Rules & Commitment</a></li>
+        <li><a href="#instructor">About Jarin</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="https://wa.me/+8801856407711">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">YouTube (Demo Classes)</a></li>
+        <li><a href="#">Telegram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Wish IELTS by Jarin. All rights reserved.</span>
+    <div class="socials">
+      <a href="#" title="Instagram">IG</a>
+      <a href="#" title="YouTube">YT</a>
+      <a href="https://wa.me/+8801856407711" title="WhatsApp">WA</a>
+      <a href="#" title="Telegram">TG</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if(e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 65);
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
