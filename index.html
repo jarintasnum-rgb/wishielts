@@ -76,7 +76,7 @@
   .courses .section-title { color:#fff; }
   .courses .section-sub { color:rgba(255,255,255,0.6); }
   .module-note { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(200,164,90,0.13); border:1px solid rgba(200,164,90,0.32); padding:0.55rem 1.3rem; border-radius:100px; font-size:0.8rem; font-weight:700; color:var(--gold); letter-spacing:0.07em; text-transform:uppercase; margin:1.8rem 0 3rem; }
-  .plans-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .plans-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; max-width:820px; margin:0 auto; }
   .plan-card { background:var(--beige); border-radius:12px; overflow:hidden; border:2px solid transparent; transition:transform 0.25s,box-shadow 0.25s; }
   .plan-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,0.3); }
   .plan-card.featured { border-color:var(--orange); transform:scale(1.03); }
@@ -89,6 +89,7 @@
   .plan-header h3 { font-family:'Playfair Display',serif; font-size:1.55rem; font-weight:900; color:var(--maroon-d); margin-bottom:0.25rem; }
   .plan-card.featured .plan-header h3 { color:#fff; }
   .plan-header .batch { font-size:0.83rem; font-weight:600; color:#666; }
+  .header-pill { display:inline-block; margin-top:0.6rem; background:var(--maroon); color:#fff; font-size:0.68rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding:0.32rem 0.9rem; border-radius:100px; }
   .plan-card.featured .plan-header .batch { color:rgba(255,255,255,0.85); }
   .plan-body { padding:1.7rem; }
   .plan-price { text-align:center; margin-bottom:1.4rem; padding-bottom:1.1rem; border-bottom:1px solid var(--beige-d); }
@@ -187,7 +188,7 @@
     <span class="sub">by Jarin</span>
   </a>
   <ul class="nav-links">
-    <li><a href="#courses">Plans</a></li>
+    <li><a href="#courses">Courses</a></li>
     <li><a href="#curriculum">Curriculum</a></li>
     <li><a href="#commitment">Commitment</a></li>
     <li><a href="#instructor">About</a></li>
@@ -208,7 +209,7 @@
     <h1>Unlock Your<br><em>Potential.</em></h1>
     <p>Full IELTS coaching designed around daily practice, strict discipline, and real results. Built to get you minimum 6.5 — with the structure that actually makes it happen.</p>
     <div class="hero-actions">
-      <a href="#courses" class="btn-main">See Course Plans →</a>
+      <a href="#courses" class="btn-main">See Our Courses →</a>
       <a href="#curriculum" class="btn-ghost">View Curriculum</a>
     </div>
     <div class="hero-stats">
@@ -262,24 +263,25 @@
   <div style="text-align:center">
     <span class="section-tag reveal">Course Details — Two Months</span>
     <h2 class="section-title reveal">Only Online Course</h2>
-    <p class="section-sub reveal" style="max-width:520px;margin:0 auto">Three plans. Same full course module for all. Choose the batch size that fits your learning style and budget.</p>
-    <div class="module-note reveal">✦ Same Course Module For All Plans ✦</div>
+    <p class="section-sub reveal" style="max-width:520px;margin:0 auto">Two courses. The full IELTS batch for female students, and a focused Reading module live batch open to everyone.</p>
+    <div class="module-note reveal">✦ Choose the Course That Fits You ✦</div>
   </div>
   <div class="plans-grid">
 
-    <div class="plan-card reveal">
+    <div class="plan-card featured reveal">
       <div class="plan-header">
         <span class="plan-badge">Most Popular</span>
         <div class="plan-icon">👥</div>
-        <h3>Plan 1</h3>
-        <p class="batch">20–25 People Per Batch</p>
+        <h3>Course 1</h3>
+        <p class="batch">Full IELTS · Only Female</p>
       </div>
       <div class="plan-body">
         <div class="plan-price">
           <span class="amount">5,000</span><span class="currency"> TAKA</span>
-          <span class="note">Per Person</span>
+          <span class="note">Per Person · Only Female</span>
         </div>
         <ul class="plan-features">
+          <li>Only for female students</li>
           <li>Group batch of 20-25 students</li>
           <li>Full IELTS course module included</li>
           <li>Daily homework & class review</li>
@@ -288,54 +290,34 @@
           <li>4 Days/week · 1.5–2 hrs per class</li>
           <li>Saturday, Monday, Wednesday, Thursday</li>
         </ul>
-        <a href="#contact" class="plan-cta">Enroll in Plan 1 →</a>
-      </div>
-    </div>
-
-    <div class="plan-card featured reveal">
-      <div class="plan-header">
-        <div class="plan-icon">👫</div>
-        <h3>Plan 2</h3>
-        <p class="batch">2 People Per Batch</p>
-      </div>
-      <div class="plan-body">
-        <div class="plan-price">
-          <span class="amount">8,000</span><span class="currency"> TAKA</span>
-          <span class="note">Per Person · Not available</span>
-        </div>
-        <ul class="plan-features">
-          <li>Semi-private — only 2 students</li>
-          <li>Full IELTS course module included</li>
-          <li>More personal attention & feedback</li>
-          <li>Daily homework & class review</li>
-          <li>Telegram class access</li>
-          <li>3 Days/week · 1–1.5 hrs per class</li>
-        </ul>
-        <a href="#contact" class="plan-cta">Enroll in Plan 2 →</a>
+        <a href="#contact" class="plan-cta">Enroll in Course 1 →</a>
       </div>
     </div>
 
     <div class="plan-card reveal">
       <div class="plan-header">
-        <span class="plan-badge">Premium</span>
-        <div class="plan-icon">👤</div>
-        <h3>Plan 3</h3>
-        <p class="batch">1-on-1 Private Coaching</p>
+        <span class="plan-badge">Limited Slots</span>
+        <div class="plan-icon">📖</div>
+        <h3>Course 2</h3>
+        <p class="batch">Reading Module Live Batch</p>
+        <span class="header-pill">✦ For Male &amp; Female ✦</span>
       </div>
       <div class="plan-body">
         <div class="plan-price">
-          <span class="amount">15,000</span><span class="currency"> TAKA</span>
-          <span class="note">Not available</span>
+          <span class="amount">1,000</span><span class="currency"> TAKA</span>
+          <span class="note">10 Classes · Reading Only</span>
         </div>
         <ul class="plan-features">
-          <li>Fully private — only you</li>
-          <li>Full IELTS course module included</li>
-          <li>Maximum personal attention</li>
-          <li>Customised to your weaknesses</li>
+          <li>Open to male and female students</li>
+          <li>Reading module — live batch</li>
+          <li>Total 10 classes</li>
+          <li>All Reading question types covered</li>
           <li>Daily homework & class review</li>
-          <li>3 Days/week · 1–1.5 hrs per class</li>
+          <li>Telegram class access</li>
+          <li>All recorded classes available</li>
+          <li>Limited slots — first come, first served</li>
         </ul>
-        <a href="#contact" class="plan-cta">Enroll in Plan 3 →</a>
+        <a href="#contact" class="plan-cta">Enroll in Course 2 →</a>
       </div>
     </div>
 
@@ -354,10 +336,9 @@
       <p class="reveal">The full course is built like a system — each component feeds the next. Homework is not optional. If your dedication isn't there, our course isn't right for you — and we respect that upfront.</p>
       <p class="reveal"><strong>Demo classes are available free on YouTube.</strong> Watch before you register. Make an informed decision.</p>
       <div class="schedule-box reveal">
-        <h4>📅 Class Schedule by Plan</h4>
-        <div class="schedule-row"><span>Plan 1 — Group (15–20)</span><span>4 Days/week · 1.5–2 hrs</span></div>
-        <div class="schedule-row"><span>Plan 2 — Pair (2 people)</span><span>3 Days/week · 1–1.5 hrs</span></div>
-        <div class="schedule-row"><span>Plan 3 — Private (1-on-1)</span><span>3 Days/week · 1–1.5 hrs</span></div>
+        <h4>📅 Class Schedule by Course</h4>
+        <div class="schedule-row"><span>Course 1 — Full IELTS (Female)</span><span>4 Days/week · 1.5–2 hrs</span></div>
+        <div class="schedule-row"><span>Course 2 — Reading Module</span><span>Live batch · 10 classes</span></div>
       </div>
     </div>
     <div class="classes-list">
@@ -419,7 +400,7 @@
 <section class="cta-section" id="contact">
   <span class="section-tag reveal">Enroll Now</span>
   <h2 class="reveal">Ready to Unlock<br>Your Potential?</h2>
-  <p class="reveal">Limited slots across all three plans. Get in touch now to check availability and secure your spot before registration closes.</p>
+  <p class="reveal">Limited slots in both courses. Get in touch now to check availability and secure your spot before registration closes.</p>
   <a href="https://wa.me/+8801856407711" class="btn-main reveal" style="display:inline-flex;font-size:1rem;padding:1.1rem 2.4rem;position:relative;">
     📲 Message on WhatsApp →
   </a>
@@ -436,7 +417,7 @@
     <div class="footer-col">
       <h5>Quick Links</h5>
       <ul>
-        <li><a href="#courses">Course Plans</a></li>
+        <li><a href="#courses">Courses</a></li>
         <li><a href="#curriculum">Curriculum</a></li>
         <li><a href="#commitment">Rules & Commitment</a></li>
         <li><a href="#instructor">About Jarin</a></li>
